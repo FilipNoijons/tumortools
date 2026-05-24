@@ -16,3 +16,5 @@ Suggests:
     rmarkdown
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.0.0
+URL: https://github.com/FilipNoijons/tumortools
+BugReports: https://github.com/FilipNoijons/tumortools/issues
