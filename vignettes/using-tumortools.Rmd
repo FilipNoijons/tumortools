@@ -1,0 +1,115 @@
+---
+title: "Using tumortools"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Using tumortools}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+# Using tumortools
+
+`tumortools` is een klein R package voor het inlezen, opschonen, samenvatten en visualiseren van tumorgroeidata.
+
+Tijdens mijn stage werkte ik met Excel-bestanden waarin tumormetingen per muis/tumor stonden. Voor analyse moesten steeds dezelfde stappen worden uitgevoerd. Dit package automatiseert een deel van die workflow.
+
+## Packages laden
+
+```{r setup, message=FALSE, warning=FALSE}
+library(tumortools)
+library(knitr)
+```
+
+## Tumordata inlezen
+
+De functie `load_tumor_data()` leest een Excel-bestand in en zet de data om naar een vaste structuur. De input moet minimaal deze kolommen bevatten:
+
+- `group_code`
+- `group_name`
+- `mouse_id`
+- `day`
+- `volume_mm3`
+
+```{r load-data, eval=FALSE}
+example_file <- system.file("extdata", "tumor_data.xlsx", package = "tumortools")
+tumor_data <- load_tumor_data(example_file)
+
+head(tumor_data)
+```
+
+## Tumordata filteren
+
+Met `filter_tumor_data()` worden rijen zonder tumorvolume verwijderd. Optioneel kan ook worden gefilterd op een minimum aantal meetdagen per tumor.
+
+```{r filter-data, eval=FALSE}
+filtered_data <- filter_tumor_data(tumor_data)
+
+head(filtered_data)
+```
+
+## Tumorgroei samenvatten
+
+Met `summarise_tumor_growth()` wordt per behandelgroep en dag het gemiddelde tumorvolume, de standaarddeviatie, SEM en het aantal tumoren berekend.
+
+```{r summarise-data, eval=FALSE}
+tumor_summary <- summarise_tumor_growth(filtered_data)
+
+kable(head(tumor_summary))
+```
+
+## Individuele tumorgroei plotten
+
+Met `plot_individual_tumors()` kan de tumorgroei per individuele tumor worden weergegeven.
+
+```{r individual-plot, eval=FALSE}
+plot_individual_tumors(filtered_data, group = "Control")
+```
+
+## Gemiddelde tumorgroei per groep plotten
+
+Met `plot_group_mean_sem()` wordt de gemiddelde tumorgroei per behandelgroep weergegeven met SEM-error bars.
+
+```{r mean-sem-plot, eval=FALSE}
+plot_group_mean_sem(tumor_summary)
+```
+
+Er kan ook een eigen kleurenpalet worden meegegeven:
+
+```{r mean-sem-palette, eval=FALSE}
+pal <- c(
+  "Control" = "#1f77b4",
+  "Tamoxifen" = "#ff7f0e",
+  "Dexamethasone" = "#2ca02c",
+  "Tamoxifen + Dexamethasone" = "#d62728"
+)
+
+plot_group_mean_sem(tumor_summary, palette = pal)
+```
+
+## Workflow
+
+Een volledige workflow ziet er zo uit:
+
+```{r full-workflow, eval=FALSE}
+tumor_data <- load_tumor_data("tumor_data.xlsx")
+
+filtered_data <- filter_tumor_data(tumor_data)
+
+tumor_summary <- summarise_tumor_growth(filtered_data)
+
+plot_individual_tumors(filtered_data, group = "Control")
+
+plot_group_mean_sem(tumor_summary)
+```
+
+## Beschikbare functies
+
+Het package bevat vijf zelfgeschreven functies:
+
+- `load_tumor_data()`
+- `filter_tumor_data()`
+- `summarise_tumor_growth()`
+- `plot_individual_tumors()`
+- `plot_group_mean_sem()`
+
+Deze functies vormen samen een eenvoudige workflow voor het verwerken en visualiseren van tumorgroeidata.

@@ -1,0 +1,18 @@
+Package: tumortools
+Title: Tools for Cleaning and Visualising Tumor Growth Data
+Version: 0.0.1
+Authors@R: 
+    person("Filip", "Noyons", email = "filipnoyons@gmail.com", role = c("aut", "cre"))
+Description: A small package for importing, cleaning, summarising and visualising tumor growth data from Excel files. The package was developed for repeated tumor volume analysis workflows in preclinical cancer research.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Imports:
+    dplyr,
+    ggplot2,
+    readxl
+Suggests:
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+Config/roxygen2/version: 8.0.0
